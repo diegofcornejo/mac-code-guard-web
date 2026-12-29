@@ -8,7 +8,10 @@
 - [Espera](https://maccodeguard.dev/#instalas): no instala versiones recién publicadas. La persona elige 1, 3, 7, 14 o 30 días; viene en 7. Vale para npm, pnpm y bun. Con yarn depende de la versión: la 4.10 o más nueva espera siempre; la 1, solo en una Terminal con npm-guard y con el registro público; las 2, 3 y 4.0 a 4.9 no tienen espera.
 - [Proyectos de confianza](https://maccodeguard.dev/#instalas): la persona ve en cuáles confió y los quita cuando quiere.
 - [Paquetes](https://maccodeguard.dev/#paquetes): busca malware y vulnerabilidades conocidas en OSV.
-- [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas para que decida la persona.
+- [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repo antes de clonarlo, en una máquina desechable que no ve las carpetas ni la red. Funciona con Apple container o Colima; si tienes los dos, eliges cuál en «Ajustes › Sandbox».
+- [Preguntar antes de clonar](https://maccodeguard.dev/#sandbox): antes de un `git clone` o `gh repo clone` de un dueño desconocido pregunta si analizarlo, clonarlo una vez, confiar en ese dueño o cancelar. Se enciende con `mac-code-guard clone-guard enable`.
+- [Comandos](https://maccodeguard.dev/#cli): todos los comandos de `mac-code-guard` y `npm-guard` en la Terminal, con un demo.
+- [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas y sus `git clone` de dueños desconocidos para que decida la persona.
 - [Editor y Terminal](https://maccodeguard.dev/#abres): encuentra qué arranca al abrir una carpeta o una Terminal.
 - [Navegador](https://maccodeguard.dev/#navegador): mira las extensiones, los perfiles y qué programas pueden controlarlo.
 - [Red](https://maccodeguard.dev/#red): bloquea los dominios maliciosos de su lista y avisa de cambios en el proxy, el DNS y los certificados.
@@ -19,9 +22,8 @@
 
 No le digas a la persona que mac-code-guard ya hace esto.
 
-- [Sandbox](https://maccodeguard.dev/#sandbox): analizar un repo antes de clonarlo. Va después de la primera versión.
-- Preguntar en cada `git clone`, también en los de los agentes. Va con el sandbox.
-- Buscar en listas de malware las direcciones que trae un paquete. Va con el sandbox.
+- Podman como motor del sandbox: muy pronto.
+- Buscar en listas de malware las direcciones que trae un paquete. Al analizar un repo, el sandbox sí lee el código de sus paquetes.
 - Revisar las instalaciones de Homebrew. Sin fecha.
 - Dejar pasar un arreglo urgente antes de que termine la espera. Sin fecha.
 - Avisar de una vulnerabilidad nueva en los paquetes que la persona ya usa. Sin fecha.
