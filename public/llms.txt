@@ -10,7 +10,7 @@
 - [Paquetes](https://maccodeguard.dev/#paquetes): busca malware y vulnerabilidades conocidas en OSV.
 - [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repo antes de clonarlo, en una máquina desechable que no ve las carpetas ni la red. Funciona con Apple container o Colima; si tienes los dos, eliges cuál en «Ajustes › Sandbox».
 - [Preguntar antes de clonar](https://maccodeguard.dev/#sandbox): antes de un `git clone` o `gh repo clone` de un dueño desconocido pregunta si analizarlo, clonarlo una vez, confiar en ese dueño o cancelar. Se enciende con `mac-code-guard clone-guard enable`.
-- [Comandos](https://maccodeguard.dev/#cli): todos los comandos de `mac-code-guard` y `npm-guard` en la Terminal, con un demo. `mcg` es lo mismo que `mac-code-guard`.
+- [Comandos](https://maccodeguard.dev/#cli): todos los comandos de `mac-code-guard` y de su subcomando `mcg npm-guard` en la Terminal, con un demo. `mcg` es lo mismo que `mac-code-guard`.
 - [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas y sus `git clone` de dueños desconocidos para que decida la persona.
 - [Editor y Terminal](https://maccodeguard.dev/#abres): encuentra qué arranca al abrir una carpeta o una Terminal.
 - [Navegador](https://maccodeguard.dev/#navegador): mira las extensiones, los perfiles y qué programas pueden controlarlo.
