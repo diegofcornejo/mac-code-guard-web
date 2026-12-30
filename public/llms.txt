@@ -6,15 +6,17 @@
 
 - [Instalaciones](https://maccodeguard.dev/#instalas): la primera vez en cada proyecto muestra qué código correría y espera una respuesta. Funciona con npm, pnpm, bun y yarn, en una Terminal con zsh.
 - [Espera](https://maccodeguard.dev/#instalas): no instala versiones recién publicadas. La persona elige 1, 3, 7, 14 o 30 días; viene en 7. Vale para npm, pnpm y bun. Con yarn depende de la versión: la 4.10 o más nueva espera siempre; la 1, solo en una Terminal con npm-guard y con el registro público; las 2, 3 y 4.0 a 4.9 no tienen espera.
-- [Proyectos de confianza](https://maccodeguard.dev/#instalas): la persona ve en cuáles confió y los quita cuando quiere.
+- [Proyectos de confianza](https://maccodeguard.dev/#instalas): la persona ve en «Protecciones › Proyectos» en cuáles confió y los quita cuando quiere.
+- [Scripts de instalación](https://maccodeguard.dev/#instalas): la lista base de paquetes permitidos queda vacía; la persona elige cada uno en «Protecciones › Listas» o con `mcg npm-guard permitir`. Vale para npm y para yarn 1 en una Terminal con npm-guard.
 - [Paquetes](https://maccodeguard.dev/#paquetes): busca malware y vulnerabilidades conocidas en OSV.
 - [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repo antes de clonarlo, en una máquina desechable que no ve las carpetas ni la red. Funciona con Apple container o Colima; si tienes los dos, eliges cuál en «Ajustes › Sandbox».
-- [Preguntar antes de clonar](https://maccodeguard.dev/#sandbox): antes de un `git clone` o `gh repo clone` de un dueño desconocido pregunta si analizarlo, clonarlo una vez, confiar en ese dueño o cancelar. Se enciende con `mac-code-guard clone-guard enable`.
+- [Preguntar antes de clonar](https://maccodeguard.dev/#sandbox): antes de un `git clone` o `gh repo clone` de un dueño desconocido pregunta si analizarlo, clonarlo una vez, confiar en ese dueño o cancelar. Se enciende con `mac-code-guard clone-guard enable`, y «Estado» lo muestra en la fila «Pregunta antes de clonar (clone-guard)».
 - [Comandos](https://maccodeguard.dev/#cli): todos los comandos de `mac-code-guard` y de su subcomando `mcg npm-guard` en la Terminal, con un demo. `mcg` es lo mismo que `mac-code-guard`.
 - [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas y sus `git clone` de dueños desconocidos para que decida la persona.
 - [Editor y Terminal](https://maccodeguard.dev/#abres): encuentra qué arranca al abrir una carpeta o una Terminal.
 - [Navegador](https://maccodeguard.dev/#navegador): mira las extensiones, los perfiles y qué programas pueden controlarlo.
 - [Red](https://maccodeguard.dev/#red): bloquea los dominios maliciosos de su lista y avisa de cambios en el proxy, el DNS y los certificados.
+- [Listas de dominios](https://maccodeguard.dev/#red): las cinco listas se actualizan desde «Protecciones › Listas», con el botón «Actualizar ahora» y la contraseña de macOS solo al aplicar. Hay un buscador de dominios, y la fila «Listas de dominios» de «Estado» dice si hay listas nuevas.
 - [Arranque](https://maccodeguard.dev/#arranca): avisa de los programas nuevos que arrancan solos.
 - [Avisos](https://maccodeguard.dev/#avisa): dice qué pasó y qué hacer. El registro tiene una fila por alerta, con su historia.
 
