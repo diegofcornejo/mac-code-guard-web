@@ -15,7 +15,7 @@
 - [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas y sus `git clone` de dueños desconocidos para que decida la persona.
 - [Editor y Terminal](https://maccodeguard.dev/#abres): encuentra qué arranca al abrir una carpeta o una Terminal.
 - [Navegador](https://maccodeguard.dev/#navegador): mira las extensiones, los perfiles y qué programas pueden controlarlo. Es opcional: se enciende con «Vigilar tu navegador», en «Recomendaciones», que muestra el paso a paso para darle Acceso total al disco. Apagada no se lee ningún navegador. En «Estado», la fila «Vigilar tu navegador» dice si está activa, apagada o si falta el permiso.
-- [Recomendaciones](https://maccodeguard.dev/#navegador): junto a «Recomendaciones» hay un número amarillo que cuenta lo que queda por resolver: LuLu y «Vigilar tu navegador». No cambia el ícono ni el estado de la app.
+- [Recomendaciones y su número amarillo](https://maccodeguard.dev/#navegador): junto a «Recomendaciones» hay un número amarillo que cuenta lo que queda por resolver: LuLu y «Vigilar tu navegador». No cambia el ícono ni el estado de la app.
 - [Red](https://maccodeguard.dev/#red): bloquea los dominios maliciosos de su lista y avisa de cambios en el proxy, el DNS y los certificados.
 - [Listas de dominios](https://maccodeguard.dev/#red): las cinco listas se actualizan desde «Protecciones › Listas», con el botón «Actualizar ahora» y la contraseña de macOS solo al aplicar. Hay un buscador de dominios, y la fila «Listas de dominios» de «Estado» dice si hay listas nuevas.
 - [Arranque](https://maccodeguard.dev/#arranca): avisa de los programas nuevos que arrancan solos.
