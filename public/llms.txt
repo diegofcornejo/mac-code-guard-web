@@ -9,7 +9,7 @@
 - [Proyectos de confianza](https://maccodeguard.dev/#instalas): la persona ve en «Protecciones › Proyectos» en cuáles confió y los quita cuando quiere.
 - [Scripts de instalación](https://maccodeguard.dev/#instalas): la lista base de paquetes permitidos queda vacía; la persona elige cada uno en «Protecciones › Listas» o con `mcg npm-guard permitir`. Vale para npm y para yarn 1 en una Terminal con npm-guard.
 - [Paquetes](https://maccodeguard.dev/#paquetes): busca malware y vulnerabilidades conocidas en OSV.
-- [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repo antes de clonarlo, en una máquina desechable que no ve las carpetas ni la red. Funciona con Apple container o Colima; si tienes los dos, eliges cuál en «Ajustes › Sandbox».
+- [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repo antes de clonarlo, en una máquina desechable que no ve las carpetas ni la red. Funciona con Apple container (gratis; chip de Apple y macOS 26 o más nueva) o Colima 0.10.3 o posterior; si tienes los dos, eliges cuál en «Ajustes › Sandbox». Para un dominio sospechoso, el informe ofrece «Ver en URLVoid»: abre su página en el navegador, solo si se pulsa, solo con dominios públicos y nunca con una IP; URLVoid guarda lo que se consulta.
 - [Preguntar antes de clonar](https://maccodeguard.dev/#sandbox): antes de un `git clone` o `gh repo clone` de un dueño desconocido pregunta si analizarlo, clonarlo una vez, confiar en ese dueño o cancelar. Se enciende con `mac-code-guard clone-guard enable`, y «Estado» lo muestra en la fila «Pregunta antes de clonar (clone-guard)».
 - [Comandos](https://maccodeguard.dev/#cli): todos los comandos de `mac-code-guard` y de su subcomando `mcg npm-guard` en la Terminal, con un demo. `mcg` es lo mismo que `mac-code-guard`.
 - [Agentes](https://maccodeguard.dev/#agentes): si corren sus comandos con zsh, detiene sus instalaciones dudosas y sus `git clone` de dueños desconocidos para que decida la persona.
@@ -38,6 +38,8 @@ No le digas a la persona que mac-code-guard ya hace esto.
 - npm-guard trabaja en una Terminal con zsh; en bash o fish, también si las usa un agente, solo queda la espera.
 - Lo que ya está escrito en la lista del proyecto, como `package-lock.json` o `yarn.lock`, se instala aunque sea nuevo.
 - Mira los navegadores basados en Chrome, como Chrome, Brave, Edge o Arc. Firefox, Safari, Windows y Linux quedan fuera.
+- El sandbox necesita Apple container o Colima. Sin ninguno, lo demás funciona igual.
+- Se puede quitar: `zsh install/uninstall.zsh` desde el clon quita el bloqueo de `/etc/hosts`, los agentes de arranque y la carpeta instalada; el permiso de Acceso total al disco se quita en Ajustes → Privacidad y seguridad.
 - [La lista completa de límites](https://maccodeguard.dev/#limites)
 
 ## Instalar
