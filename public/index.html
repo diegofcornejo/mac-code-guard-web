@@ -292,7 +292,7 @@ Vue.js devtools
 <section class="tema" id="sandbox">
 <div class="texto"><h3 class="titulo-tema">Antes de clonar.</h3>
 <p class="bajada">Pegas la dirección y lo analiza en un sandbox: una máquina virtual que no ve tus archivos. Ahí lee el código, instala los paquetes si se lo pides y mira qué hacen. El informe te llega antes de clonar nada, y la pregunta antes de cada <code>git clone</code> se llama clone-guard.</p>
-<p class="necesita"><b>Necesita</b><span>Apple container (gratis; chip de Apple y macOS 26 o más nueva) o Colima 0.10.3 o posterior. Si tienes los dos, eliges cuál en «Ajustes › Sandbox». Sin ninguno, la orden te lo dice y el resto de mac-code-guard sigue funcionando.</span></p>
+<p class="necesita"><b>Necesita</b><span>Apple container (gratis; chip de Apple y macOS 26 o más nueva) o Colima 0.10.3 o posterior. Si tienes los dos, eliges cuál en «Ajustes › Sandbox», que dice cuál está en uso y si la imagen del sandbox ya está lista o se está generando. La primera vez se arma, y puede tardar unos minutos. Sin ningún motor, la orden te lo dice y el resto de mac-code-guard sigue funcionando.</span></p>
 <div class="lista">
 <details open><summary><span><b>Un repo que no conoces</b> Lo analiza antes de que lo clones</span><i></i></summary><dl><div><dt>Por qué</dt><dd>Un repo puede traer código que se ejecuta al abrir la carpeta o al instalar. En el sandbox corre lejos de tus archivos.</dd></div><div><dt>Por ejemplo</dt><dd>Te mandan una prueba técnica. Pegas la dirección, recibes el informe, y en tu Mac no se ejecutó nada.</dd></div></dl></details>
 <details><summary><span><b>Sus paquetes</b> Los instala ahí, si se lo pides</span><i></i></summary><dl><div><dt>Por qué</dt><dd>Así se ve qué hacen: qué programas abren, qué archivos leen y a dónde se conectan.</dd></div><div><dt>Por ejemplo</dt><dd>Un paquete trae un script que baja otro programa. Se ejecuta dentro del sandbox y el informe lo cuenta.</dd></div></dl></details>
@@ -482,7 +482,7 @@ Vue.js devtools
 </tbody></table></div>
 </div>
 <p class="nota-docs">Estas órdenes también se escriben con el nombre completo, <code>mac-code-guard npm-guard estado</code>, y <code>mcg npm-guard</code> sin orden muestra la ayuda.</p>
-<p class="nota-docs">Si hay una versión nueva, «Estado» y «Ajustes › Versión» muestran un botón <b>«Instalar…»</b> que descarga, compila e instala la versión publicada y pide la contraseña de macOS. Nunca se instala sola.</p>
+<p class="nota-docs">Si hay una versión nueva, «Estado» y «Ajustes › Versión» muestran un botón <b>«Instalar…»</b> que descarga, compila e instala la versión publicada, pide la contraseña de macOS y deja la app arrancada con la versión nueva. Nunca se instala sola.</p>
 </section>
 
 <section class="instalar" id="instalar">
@@ -495,7 +495,7 @@ Vue.js devtools
 <li><span>Ya revisa tu Mac, sin darle ningún permiso. Si quieres que también lea tus navegadores, activa «Vigilar tu navegador» en «Recomendaciones», en la ventana del ícono: ahí está el paso a paso para darle Acceso total al disco, <a href="#acceso-disco">que solo se necesita para eso</a>.</span></li>
 <li><span>La primera revisión te muestra lo que encontró. Te toca decir si lo reconoces.</span></li>
 </ol>
-<p class="nota">Necesitas macOS 14 o más nueva. Está probado en la 27.3 con Apple silicon. Cuando haya una versión nueva, la ventana te avisa y la instalas con el botón «Instalar…» escribiendo la contraseña de macOS; nunca se instala sola.</p>
+<p class="nota">Necesitas macOS 14 o más nueva. Está probado en la 27.3 con Apple silicon. Cuando haya una versión nueva, la ventana te avisa y la instalas con el botón «Instalar…» escribiendo la contraseña de macOS; la app vuelve a arrancar con la versión nueva y nunca se instala sola.</p>
 <p class="nota">Si prefieres no usar tu agente, está la <a href="https://github.com/diegofcornejo/mac-code-guard/blob/main/docs/instalacion-manual.md">instalación manual</a>, con los mismos pasos y el comando para desinstalar: unos 10 minutos.</p>
 </section>
 </main>
