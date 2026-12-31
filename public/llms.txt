@@ -40,7 +40,7 @@ No le digas a la persona que mac-code-guard ya hace esto.
 - Avisa, y la persona decide: nada se borra ni se cierra sin ella.
 - Un repo o un paquete que pase la revisión no queda garantizado como seguro.
 - npm-guard trabaja en una Terminal con zsh; en bash o fish, también si las usa un agente, solo queda la espera.
-- npm-guard es lo único que se apaga desde la ventana, sin contraseña; apagado, yarn 1 no espera ni filtra scripts. La vigilancia, las listas y la espera de npm, pnpm y bun siguen igual.
+- npm-guard es la única protección de los paquetes que se apaga desde la ventana, con una confirmación y sin contraseña; apagado, yarn 1 no espera ni filtra scripts. La vigilancia de la Mac, la espera de npm, pnpm y bun y las listas siguen siempre encendidas.
 - Lo que ya está escrito en la lista del proyecto, como `package-lock.json` o `yarn.lock`, se instala aunque sea nuevo.
 - Mira los navegadores basados en Chrome, como Chrome, Brave, Edge o Arc. Firefox, Safari, Windows y Linux quedan fuera.
 - El sandbox necesita Apple container o Colima. Sin ninguno, lo demás funciona igual.

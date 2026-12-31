@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Graba la demo simulada (tools/demo/escena.html) a mp4 + póster png + gif de respaldo.
 // Uso: node tools/demo/graba.mjs [--poster 3.0] [--escena ruta] [--salida public/npm-guard]
-// Necesita Google Chrome y ffmpeg en el PATH (o Chrome en /Applications).
+// Necesita Google Chrome en /Applications y ffmpeg en el PATH.
 // La escena dibuja el cuadro como función pura de t; aquí solo se pide uno por cuadro a 25 fps
 // y se manda por tubería a ffmpeg, sin guardar PNG intermedios.
 
@@ -9,6 +9,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 
 const aquí = dirname(fileURLToPath(import.meta.url));
@@ -82,7 +83,7 @@ const evalúa = async (expression, awaitPromise = false) =>
 await manda('Page.enable');
 await manda('Runtime.enable');
 await manda('Emulation.setDeviceMetricsOverride', { width: 1500, height: 1056, deviceScaleFactor: 1, mobile: false });
-await manda('Page.navigate', { url: `file://${escena}` });
+await manda('Page.navigate', { url: pathToFileURL(escena).href });
 for (let i = 0; i < 100; i++) {
   try { if (await evalúa('document.readyState') === 'complete') break; } catch {}
   await new Promise((r) => setTimeout(r, 50));
@@ -98,7 +99,10 @@ const ffmpeg = spawn('ffmpeg', [
   '-v', 'error', '-y', '-f', 'image2pipe', '-vcodec', 'png', '-framerate', String(fps), '-i', '-',
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', `${salida}.mp4`,
 ], { stdio: ['pipe', 'ignore', 'inherit'] });
-const ffmpegListo = new Promise((ok, mal) => ffmpeg.on('close', (c) => (c === 0 ? ok() : mal(new Error(`ffmpeg salió con ${c}`)))));
+const ffmpegListo = new Promise((ok, mal) => {
+  ffmpeg.on('error', () => mal(new Error('No se pudo ejecutar ffmpeg: ¿está en el PATH?')));
+  ffmpeg.on('close', (c) => (c === 0 ? ok() : mal(new Error(`ffmpeg salió con ${c}`))));
+});
 
 for (let i = 0; i < cuadros; i++) {
   await evalúa(`window.pinta(${i / fps})`);
