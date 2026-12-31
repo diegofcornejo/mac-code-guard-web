@@ -1,4 +1,19 @@
 (() => {
+  // Iniciar solo al llegar al ejemplo. Después, la persona controla la pausa.
+  const demo = document.querySelector('.demo video');
+  if (demo && 'IntersectionObserver' in window) {
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+    const inicio = new IntersectionObserver(([entrada]) => {
+      if (entrada.intersectionRatio < 0.35) return;
+      inicio.disconnect();
+      if (!reducir.matches && !demo.played.length) demo.play().catch(() => {});
+    }, { threshold: 0.35 });
+    inicio.observe(demo);
+    reducir.addEventListener('change', () => {
+      if (reducir.matches) demo.pause();
+    });
+  }
+
   // Copiar la orden: el requisito queda fijo y el botón confirma aparte.
   const orden = document.getElementById('orden'), boton = document.getElementById('copiar'), estado = document.getElementById('estado');
   let aviso;

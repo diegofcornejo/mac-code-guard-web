@@ -7,7 +7,7 @@
 <meta name="description" content="Revisa un paquete antes de que lo instales, analiza un repositorio en un sandbox antes de clonarlo y vigila lo que arranca solo en tu Mac. Te avisa si algo se parece al malware que busca a gente que programa. Es un complemento.">
 <meta name="theme-color" content="#07090f">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://maccodeguard.dev/">
 <meta property="og:type" content="website">
@@ -451,7 +451,13 @@ Vue.js devtools
 <section class="docs" id="cli">
 <div class="encabezado"><h2>Comandos.</h2>
 <p class="bajada">Todo lo que hace la ventana también se puede pedir desde una Terminal nueva, con zsh. <code>mcg</code> es lo mismo que <code>mac-code-guard</code> y más corto de escribir. Todo lo de npm está en <code>mcg npm-guard</code>: <code>mcg npm-guard estado</code> y <code>mac-code-guard --help</code> muestran lo que tienes a mano.</p></div>
-<figure class="demo"><img src="clone-guard.gif" width="1120" height="840" alt="Se activa clone-guard, se analiza un repositorio antes de clonarlo y el informe recomienda no clonarlo. Al final se desactiva desde la Terminal." loading="lazy"><figcaption>Así funciona la pregunta antes de clonar. La grabación es anterior: «Qué vigila» ahora se llama «Protecciones». Hoy también puedes elegir si revisar el código de los paquetes y seguir las seis etapas del análisis. El informe empieza por la recomendación.</figcaption></figure>
+<figure class="demo">
+<video width="1500" height="1056" controls muted loop playsinline preload="none" poster="clone-guard.png" aria-label="Análisis antes de clonar en la Terminal" aria-describedby="demo-clonar">
+<source src="clone-guard.mp4" type="video/mp4">
+<img src="clone-guard.gif" width="1120" height="788" alt="Ejemplo de análisis antes de clonar en la Terminal">
+</video>
+<figcaption id="demo-clonar">Ejemplo con datos simulados. En Ajustes › Sandbox se activa la pregunta antes de clonar. El informe muestra dos avisos críticos, los hooks de Git y qué se revisó. Aquí se decide no clonar y se desactiva la pregunta desde la Terminal.</figcaption>
+</figure>
 <div class="grupo-docs"><h3>mac-code-guard</h3>
 <div class="tabla-scroll"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th><th scope="col">Sale con</th></tr></thead><tbody>
 <tr><th scope="row"><code>mac-code-guard --check</code></th><td>Revisa todo ahora y lo muestra. No guarda nada. Es lo que hace sin opción</td><td>0 sin alertas, 1 con alguna alerta, 5 incompleta</td></tr>
