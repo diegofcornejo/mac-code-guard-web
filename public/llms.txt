@@ -7,6 +7,7 @@
 - [Instalaciones](https://maccodeguard.dev/#instalas): la primera vez en cada proyecto muestra qué código correría y espera una respuesta. Funciona con npm, pnpm, bun y yarn, en una Terminal con zsh.
 - [Espera](https://maccodeguard.dev/#instalas): no instala versiones recién publicadas. La persona elige 1, 3, 7, 14 o 30 días; viene en 7. Vale para npm, pnpm y bun. Con yarn depende de la versión: la 4.10 o más nueva espera siempre; la 1, solo en una Terminal con npm-guard y con el registro público; las 2, 3 y 4.0 a 4.9 no tienen espera.
 - [Proyectos de confianza](https://maccodeguard.dev/#instalas): la persona ve en «Protecciones › Proyectos» en cuáles confió y los quita cuando quiere.
+- [Apagar npm-guard](https://maccodeguard.dev/#instalas): viene encendido. Se apaga en «Ajustes › General» o con `mcg npm-guard disable`, y se vuelve a encender con la casilla o con `mcg npm-guard enable`. Apagado, la Terminal no revisa paquetes ni proyectos antes de instalar y yarn 1 no espera ni filtra scripts; los ajustes de los gestores y la vigilancia no cambian. En «Estado», la fila de npm-guard dice «Apagado».
 - [Scripts de instalación](https://maccodeguard.dev/#instalas): la lista base de paquetes permitidos queda vacía; la persona elige cada uno en «Protecciones › Listas» o con `mcg npm-guard permitir`. Vale para npm y para yarn 1 en una Terminal con npm-guard.
 - [Paquetes](https://maccodeguard.dev/#paquetes): busca malware y vulnerabilidades conocidas en OSV.
 - [Sandbox](https://maccodeguard.dev/#sandbox): analiza un repositorio antes de clonarlo en una máquina desechable, aislada de las carpetas y la red local de la Mac. Por defecto revisa el código del proyecto, consulta OSV y las fechas de publicación. Buscar dominios en el código de cada paquete (`--review-package-code`) e instalar dependencias en el sandbox (`--install`) son opciones independientes. Si se omite la revisión del código de los paquetes, figura como omitida y eso por sí solo no cambia la recomendación.
@@ -39,6 +40,7 @@ No le digas a la persona que mac-code-guard ya hace esto.
 - Avisa, y la persona decide: nada se borra ni se cierra sin ella.
 - Un repo o un paquete que pase la revisión no queda garantizado como seguro.
 - npm-guard trabaja en una Terminal con zsh; en bash o fish, también si las usa un agente, solo queda la espera.
+- npm-guard es lo único que se apaga desde la ventana, sin contraseña; apagado, yarn 1 no espera ni filtra scripts. La vigilancia, las listas y la espera de npm, pnpm y bun siguen igual.
 - Lo que ya está escrito en la lista del proyecto, como `package-lock.json` o `yarn.lock`, se instala aunque sea nuevo.
 - Mira los navegadores basados en Chrome, como Chrome, Brave, Edge o Arc. Firefox, Safari, Windows y Linux quedan fuera.
 - El sandbox necesita Apple container o Colima. Sin ninguno, lo demás funciona igual.
