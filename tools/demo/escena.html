@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Demo de npm-guard (ejemplo simulado)</title>
+<style>
+  /* Colores y medidas medidos del demo existente (public/clone-guard.mp4, 1500x1056):
+     barra de título #212a33 con su línea inferior #313e45; terminal #10161c; pie #1a2029;
+     texto #e4e9f0; gris #9aa4ae; cian #93d1e0; amarillo #e8b34b; verde #62c98d; rojo #ef7a72;
+     en «Ajustes»: fondo #202529, tarjetas #2e333a y #3a3f47, interruptor #167ffb.
+     Menlo 29 px con 33.5 px de alto de línea para la Terminal; la barra de título mide 75 px
+     y el pie 80 px. La escena es 1500x1056, la misma del mp4 publicado. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1500px; height: 1056px; overflow: hidden; background: #212a33; }
+  body { font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #marco { position: relative; width: 1500px; height: 1056px; background: #10161c; overflow: hidden; }
+
+  #barra { position: relative; height: 75px; background: #212a33; border-bottom: 1px solid #313e45; display: flex; align-items: center; justify-content: center; }
+  #barra .luz { position: absolute; top: 28px; width: 20px; height: 20px; border-radius: 50%; }
+  #barra .r { left: 23px; background: #ff5e54; }
+  #barra .a { left: 64px; background: #fdc34a; }
+  #barra .v { left: 105px; background: #2fcf62; }
+  #titulo { font-size: 24px; font-weight: 600; color: #b7c0cb; letter-spacing: .01em; }
+
+  #cuerpo { position: relative; height: 901px; }
+
+  /* ---------- Ajustes ---------- */
+  #ajustes { position: absolute; inset: 0; background: #202529; padding: 58px 88px 0; }
+  #ajustes .seccion { color: #e9edf2; font-size: 27px; font-weight: 700; margin: 24px 0 15px 6px; letter-spacing: -.01em; }
+  #ajustes .primera { margin-top: 0; }
+  .tarjeta { background: #2e333a; border-radius: 20px; padding: 0 32px; }
+  .fila { display: flex; align-items: center; gap: 24px; padding: 24px 0; }
+  .fila + .fila { border-top: 1px solid #3c424a; }
+  .texto-celda { flex: 1; min-width: 0; }
+  .nombre { color: #e9edf2; font-size: 27px; line-height: 1.25; }
+  .detalle { color: #b8c0c9; font-size: 20px; line-height: 1.4; margin-top: 6px; max-width: 980px; }
+  .switch { position: relative; flex: none; width: 74px; height: 42px; border-radius: 21px; background: #167ffb; }
+  .switch.off { background: #4a515b; }
+  .switch::after { content: ""; position: absolute; top: 4px; left: 36px; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .switch.off::after { left: 4px; }
+  .selector { flex: none; background: #3a3f47; color: #e9edf2; font-size: 21px; padding: 10px 16px; border-radius: 10px; white-space: nowrap; }
+  .selector span { color: #9aa4ae; margin-left: 8px; }
+
+  /* ---------- hoja de confirmación ---------- */
+  #hoja { position: absolute; left: 50%; top: 75px; transform: translateX(-50%); width: 720px; background: #2c3138; border-radius: 0 0 18px 18px; box-shadow: 0 26px 70px rgba(0,0,0,.55); padding: 26px 30px 24px; display: flex; gap: 26px; }
+  #hoja .titulo { color: #f1f4f7; font-size: 24px; font-weight: 700; }
+  #hoja .aviso { color: #c6ccd3; font-size: 20px; line-height: 1.45; margin-top: 9px; }
+  #hoja .botones { flex: none; width: 220px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-end; }
+  #hoja button { font: inherit; font-size: 20px; height: 42px; border-radius: 9px; border: 0; padding: 0 12px; }
+  #hoja .peligro { background: #0a84ff; color: #fff; font-weight: 600; }
+  #hoja .cancelar { background: #454c56; color: #e9edf2; }
+
+  #cursor { position: absolute; left: 0; top: 0; width: 34px; height: 44px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+
+  /* ---------- Terminal ---------- */
+  #terminal { position: absolute; inset: 0; background: #10161c; padding: 26px 56px 0; }
+  #lineas { margin: 0; font: 29px/33.5px Menlo, ui-monospace, monospace; color: #e4e9f0; white-space: pre; }
+  .ln { height: 33.5px; }
+  .p { color: #62c98d; }
+  .dim { color: #9aa4ae; }
+  .am { color: #e8b34b; }
+  .ok { color: #62c98d; }
+  .cian { color: #93d1e0; font-weight: 700; }
+  .pi { font-weight: 700; }
+  #barraC { display: inline-block; width: 4px; height: 30px; background: #d7e1e8; vertical-align: -5px; margin-left: 2px; }
+
+  #pie { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #1a2029; border-top: 1px solid #313e45; display: flex; align-items: center; justify-content: space-between; padding: 0 50px 0 56px; font: 26px/1 Menlo, ui-monospace, monospace; }
+  #pie-izq { color: #9aa4ae; }
+  #pie-der { color: #93d1e0; }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="marco">
+  <div id="barra">
+    <span class="luz r"></span><span class="luz a"></span><span class="luz v"></span>
+    <span id="titulo"></span>
+  </div>
+  <div id="cuerpo">
+    <div id="ajustes">
+      <div class="tarjeta">
+        <div class="fila">
+          <div class="texto-celda">
+            <div class="nombre">Mostrar el ícono en la barra de menú</div>
+            <div class="detalle">Escondido, vuelve solo si hay una alerta o si la vigilancia se detiene.</div>
+          </div>
+          <div class="switch" id="ic"></div>
+        </div>
+      </div>
+      <div class="seccion">Instalación de paquetes</div>
+      <div class="tarjeta">
+        <div class="fila">
+          <div class="texto-celda">
+            <div class="nombre">Activar npm-guard</div>
+            <div class="detalle" id="detalleNpm"></div>
+          </div>
+          <div class="switch" id="sw"></div>
+        </div>
+      </div>
+      <div class="seccion">Versiones nuevas de los paquetes</div>
+      <div class="tarjeta">
+        <div class="fila">
+          <div class="texto-celda">
+            <div class="nombre">Esperar antes de instalarlas</div>
+            <div class="detalle">Una versión maliciosa se suele descubrir en pocos días. Vale para npm, pnpm, bun y yarn. Con yarn&nbsp;1, solo desde una Terminal con npm-guard.</div>
+          </div>
+          <div class="selector">7 días (recomendado)<span>⌄</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="terminal" hidden><div id="lineas"></div></div>
+
+    <div id="hoja" hidden>
+      <div>
+        <div class="titulo">¿Apagar npm-guard?</div>
+        <div class="aviso">No se revisarán los paquetes ni los proyectos antes de instalarlos. Yarn 1 dejará de esperar y podrá ejecutar los scripts de todos los paquetes. Los ajustes propios de los gestores no cambian.</div>
+      </div>
+      <div class="botones">
+        <button class="peligro" id="bApagar">Apagar npm-guard</button>
+        <button class="cancelar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <svg id="cursor" viewBox="0 0 17 22" aria-hidden="true">
+    <path d="M1 1 L1 17.5 L5.2 13.8 L8 20.5 L10.4 19.6 L7.6 13 L13.2 13 Z" fill="#f4f6f8" stroke="#0b0d10" stroke-width="1.1" stroke-linejoin="round"/>
+  </svg>
+
+  <div id="pie"><span id="pie-izq">mac-code-guard 1.9.0 · Ejemplo simulado</span><span id="pie-der"></span></div>
+</div>
+
+<script>
+// Guion completo en segundos. Todo se dibuja desde t: la misma t da siempre el mismo cuadro.
+const DURACION = 17.0;
+const T = {
+  terminal: 4.25,       // cambia la ventana a Terminal
+  clicSwitch: 0.95,     // clic en el interruptor de npm-guard
+  hoja: 1.15,           // aparece la hoja «¿Apagar npm-guard?»
+  clicApagar: 2.05,     // clic en «Apagar npm-guard»
+  cierraHoja: 2.3,      // la hoja se va y el interruptor queda apagado
+  vuelta: 15.1,         // vuelve a «Ajustes › General», ya encendido
+};
+
+const guion = [
+  { k: 'prompt', t0: 4.5, t1: 5.3, texto: 'cd prueba-tecnica', enter: 5.35 },
+  { k: 'prompt', t0: 5.55, t1: 6.55, texto: 'pnpm install', enter: 6.6 },
+  { k: 'out', t: 6.78, html: '<span class="dim">Packages: +412</span>' },
+  { k: 'out', t: 6.98, html: '<span class="dim">Done in 6.4s</span>' },
+  { k: 'out', t: 7.08, html: ' ' },
+  { k: 'prompt', t0: 7.35, t1: 8.25, texto: 'mcg npm-guard enable', enter: 8.3 },
+  { k: 'out', t: 8.42, html: 'npm-guard: encendido.' },
+  { k: 'out', t: 8.52, html: ' ' },
+  { k: 'prompt', t0: 9.05, t1: 9.85, texto: 'cd otra-prueba', enter: 9.9 },
+  { k: 'prompt', t0: 10.15, t1: 11.15, texto: 'npm install', enter: 11.2 },
+  { k: 'out', t: 11.42, html: '<span class="pi">npm-guard: es la primera vez que instalas en «otra-prueba»</span>' },
+  { k: 'out', t: 11.58, html: ' ' },
+  { k: 'out', t: 11.72, html: '  <span class="am">✗ Corre código al instalar:   preinstall → node scripts/setup.js</span>' },
+  { k: 'out', t: 11.92, html: '  <span class="am">✗ Cambia tus protecciones:    .npmrc quita la espera a algunos paquetes</span>' },
+  { k: 'out', t: 12.12, html: '  <span class="ok">✓</span> 412 paquetes: ninguno está en la lista de malware conocido' },
+  { k: 'out', t: 12.32, html: ' ' },
+  { k: 'out', t: 12.46, html: '  [s] Confío, instalar' },
+  { k: 'out', t: 12.58, html: '  [c] Instalar sin correr código del proyecto' },
+  { k: 'out', t: 12.7, html: '  [N] Cancelar' },
+  { k: 'out', t: 12.82, html: ' ' },
+  { k: 'pregunta', t0: 12.96, letras: [{ t0: 13.5, t1: 13.62, texto: 's' }], enter: 13.82 },
+  { k: 'out', t: 14.02, html: ' ' },
+  { k: 'out', t: 14.18, html: 'added 412 packages in 8s' },
+  { k: 'prompt', t0: 14.62, t1: 14.62, texto: '' },
+];
+
+const PREGUNTA = 'npm-guard: ¿qué quieres hacer? [s/c/N] ';
+
+let puntos = null;  // posiciones del cursor, medidas una vez con la página ya armada
+
+function suave(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
+
+function centro(el) {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function mide() {
+  const hoja = document.getElementById('hoja');
+  const estaba = hoja.hidden;
+  hoja.hidden = false;  // hay que medir el botón con la hoja puesta
+  const sw = document.getElementById('sw').getBoundingClientRect();
+  const b = document.getElementById('bApagar').getBoundingClientRect();
+  hoja.hidden = estaba;
+  const enSwitch = { x: sw.right - 22, y: sw.bottom - 2 };
+  const enBoton = { x: b.right - 14, y: b.bottom - 3 };
+  puntos = [
+    { t: 0.0, x: 1180, y: 700 },
+    { t: 0.85, x: enSwitch.x, y: enSwitch.y },
+    { t: 1.15, x: enSwitch.x, y: enSwitch.y },
+    { t: 1.85, x: enBoton.x, y: enBoton.y },
+    { t: 2.25, x: enBoton.x, y: enBoton.y },
+    { t: 14.7, x: 1140, y: 690 },
+    { t: 17.0, x: 1140, y: 690 },
+  ];
+}
+
+function cursorEn(t) {
+  for (let i = 0; i < puntos.length - 1; i++) {
+    const a = puntos[i], b = puntos[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const p = suave((t - a.t) / (b.t - a.t || 1));
+      return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p };
+    }
+  }
+  return { x: puntos[puntos.length - 1].x, y: puntos[puntos.length - 1].y };
+}
+
+function escapa(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function dibuja(t) {
+  const enTerminal = t >= T.terminal && t < T.vuelta;
+  // El interruptor: encendido al inicio; apagado tras la confirmación; al volver, encendido otra vez (lo encendió la Terminal).
+  const npmEncendido = !(t >= T.cierraHoja && t < T.vuelta);
+
+  document.getElementById('hoja').hidden = !(t >= T.hoja && t < T.cierraHoja);
+  document.getElementById('ajustes').hidden = enTerminal;
+  document.getElementById('terminal').hidden = !enTerminal;
+  document.getElementById('titulo').textContent = enTerminal ? 'Terminal — zsh' : 'mac-code-guard / Ajustes / General';
+  document.getElementById('pie-der').textContent = enTerminal ? 'Antes de instalar' : 'Ajustes › General';
+
+  const sw = document.getElementById('sw');
+  sw.classList.toggle('off', !npmEncendido);
+  document.getElementById('detalleNpm').textContent = npmEncendido
+    ? 'Revisa paquetes y proyectos antes de instalar con npm, pnpm, bun o yarn.'
+    : 'Apagado. Yarn 1 no espera y puede ejecutar los scripts de todos los paquetes.';
+
+  const c = document.getElementById('cursor');
+  if (enTerminal) {
+    c.setAttribute('hidden', '');
+  } else {
+    c.removeAttribute('hidden');
+    const p = cursorEn(t);
+    // la punta de la flecha es (1,1) del viewBox 17x22: se dibuja en 34x44
+    c.style.transform = `translate(${Math.round(p.x - 2)}px, ${Math.round(p.y - 2)}px)`;
+  }
+
+  if (!enTerminal) { document.getElementById('lineas').innerHTML = ''; return; }
+
+  const parpadea = Math.floor(t * 2) % 2 === 0;
+  const partes = [];
+  let cursorAlFinal = false;
+
+  for (const g of guion) {
+    if (g.k === 'out') {
+      if (t >= g.t) partes.push(`<div class="ln">${g.html}</div>`);
+      continue;
+    }
+    if (g.k === 'prompt') {
+      if (t < g.t0) break;
+      const n = g.t1 > g.t0 ? Math.floor(((t - g.t0) / (g.t1 - g.t0)) * g.texto.length) : g.texto.length;
+      const vis = g.texto.slice(0, Math.max(0, Math.min(g.texto.length, n)));
+      const terminado = t >= g.enter;
+      let linea = `<span class="p">›</span> ${escapa(vis)}`;
+      if (!terminado) { linea += parpadea ? '<span id="barraC"></span>' : ''; cursorAlFinal = true; }
+      partes.push(`<div class="ln">${linea}</div>`);
+      if (!terminado) break;
+      continue;
+    }
+    if (g.k === 'pregunta') {
+      if (t < g.t0) break;
+      let resp = '';
+      const l = g.letras[0];
+      if (t >= l.t0) {
+        const n = Math.floor(((Math.min(t, l.t1) - l.t0) / (l.t1 - l.t0)) * l.texto.length);
+        resp = l.texto.slice(0, Math.max(0, n));
+      }
+      const terminado = t >= g.enter;
+      let linea = `<span class="cian">${escapa(PREGUNTA)}</span>${escapa(resp)}`;
+      if (!terminado) { linea += parpadea ? '<span id="barraC"></span>' : ''; cursorAlFinal = true; }
+      partes.push(`<div class="ln">${linea}</div>`);
+      if (!terminado) break;
+      continue;
+    }
+  }
+  // Si el último elemento dibujado fue una orden ya enviada, se deja el cursor al final de la línea actual vacía.
+  document.getElementById('lineas').innerHTML = partes.join('');
+  void cursorAlFinal;
+}
+
+// Mientras Cargando fuentes, medir solo cuando ya están.
+document.fonts.ready.then(() => { mide(); dibuja(0); });
+// Para mirar un instante suelto desde Chrome: escena.html?t=12.5
+const qt = new URLSearchParams(location.search).get('t');
+if (qt !== null) document.fonts.ready.then(() => { mide(); dibuja(Number(qt)); });
+window.pinta = (t) => {
+  if (!puntos) mide();
+  dibuja(t);
+};
+window.DURACION = DURACION;
+</script>
+</body>
+</html>
