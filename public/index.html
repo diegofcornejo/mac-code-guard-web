@@ -269,6 +269,13 @@ Vue.js devtools
 <div class="puerta"><div><p>Es la primera vez que instalas en «prueba-tecnica»</p><div class="resp"><span><kbd>s</kbd>Confío, instalar</span><span><kbd>c</kbd>Instalar sin correr código del proyecto</span><span><kbd>N</kbd>Cancelar</span></div></div></div></div>
 <ul class="agentes" aria-label="Con qué funciona"><li>npm</li><li>npx</li><li>pnpm</li><li>pnpx</li><li>bun</li><li>bunx</li><li>yarn</li></ul></div>
 </section>
+<figure class="demo">
+<video width="1500" height="1056" controls muted loop playsinline preload="none" poster="npm-guard.png" aria-label="Revisión antes de instalar y apagado de npm-guard" aria-describedby="demo-instalar">
+<source src="npm-guard.mp4" type="video/mp4">
+<img src="npm-guard.gif" width="1120" height="788" alt="Ejemplo de la revisión antes de instalar en la Terminal">
+</video>
+<figcaption id="demo-instalar">Ejemplo con datos simulados. En «Ajustes › General» se apaga npm-guard; la confirmación avisa de lo que deja de revisar. Apagado, la instalación corre sin preguntar; al encenderlo otra vez, la revisión aparece antes de instalar. La casilla y <code>mcg npm-guard enable</code> comparten la misma opción.</figcaption>
+</figure>
 
 <section class="tema der" id="paquetes">
 <div class="texto"><h3 class="titulo-tema">Cada paquete, en OSV.</h3>
@@ -316,6 +323,14 @@ Vue.js devtools
 <li><b>Código</b><span>Proyecto revisado. Lectura del código de los paquetes omitida por elección.</span></li>
 </ul></div></div></div>
 </section>
+
+<figure class="demo">
+<video width="1500" height="1056" controls muted loop playsinline preload="none" poster="clone-guard.png" aria-label="Análisis antes de clonar en la Terminal" aria-describedby="demo-clonar">
+<source src="clone-guard.mp4" type="video/mp4">
+<img src="clone-guard.gif" width="1120" height="788" alt="Ejemplo de análisis antes de clonar en la Terminal">
+</video>
+<figcaption id="demo-clonar">Ejemplo con datos simulados. En Ajustes › Sandbox se activa la pregunta antes de clonar. El informe muestra dos avisos críticos, los hooks de Git y qué se revisó. Aquí se decide no clonar y se desactiva la pregunta desde la Terminal.</figcaption>
+</figure>
 
 <section class="tema der" id="agentes">
 <div class="texto"><h3 class="titulo-tema">Con tu agente.</h3>
@@ -451,13 +466,6 @@ Vue.js devtools
 <section class="docs" id="cli">
 <div class="encabezado"><h2>Comandos.</h2>
 <p class="bajada">Todo lo que hace la ventana también se puede pedir desde una Terminal nueva, con zsh. <code>mcg</code> es lo mismo que <code>mac-code-guard</code> y más corto de escribir. Todo lo de npm está en <code>mcg npm-guard</code>: <code>mcg npm-guard estado</code> y <code>mac-code-guard --help</code> muestran lo que tienes a mano.</p></div>
-<figure class="demo">
-<video width="1500" height="1056" controls muted loop playsinline preload="none" poster="clone-guard.png" aria-label="Análisis antes de clonar en la Terminal" aria-describedby="demo-clonar">
-<source src="clone-guard.mp4" type="video/mp4">
-<img src="clone-guard.gif" width="1120" height="788" alt="Ejemplo de análisis antes de clonar en la Terminal">
-</video>
-<figcaption id="demo-clonar">Ejemplo con datos simulados. En Ajustes › Sandbox se activa la pregunta antes de clonar. El informe muestra dos avisos críticos, los hooks de Git y qué se revisó. Aquí se decide no clonar y se desactiva la pregunta desde la Terminal.</figcaption>
-</figure>
 <div class="grupo-docs"><h3>mac-code-guard</h3>
 <div class="tabla-scroll"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th><th scope="col">Sale con</th></tr></thead><tbody>
 <tr><th scope="row"><code>mac-code-guard --check</code></th><td>Revisa todo ahora y lo muestra. No guarda nada. Es lo que hace sin opción</td><td>0 sin alertas, 1 con alguna alerta, 5 incompleta</td></tr>

@@ -129,6 +129,7 @@ h2,.titulo-tema{font-weight:500;font-size:clamp(1.75rem,3vw,2.625rem);line-heigh
 .docs h3{font-weight:500;font-size:1.25rem;letter-spacing:-.02em;margin:2.2rem 0 .8rem}
 .grupo-docs:first-of-type h3{margin-top:clamp(2.5rem,5vw,4rem)}
 .demo{margin:clamp(2rem,4vw,3.25rem) 0 0;max-width:62rem}
+.grupo .demo{margin-left:var(--margen);margin-right:var(--margen)}
 .demo video,.demo img{display:block;width:100%;height:auto;border:1px solid var(--linea);border-radius:.85rem}
 .demo figcaption{margin-top:.8rem;color:var(--texto-3);font-size:.9375rem;line-height:1.5;max-width:70ch}
 .docs .grupo-docs,.tabla-scroll{min-width:0;max-width:100%}
