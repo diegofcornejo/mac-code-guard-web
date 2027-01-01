@@ -44,12 +44,19 @@ No le digas a la persona que mac-code-guard ya hace esto.
 - Lo que ya está escrito en la lista del proyecto, como `package-lock.json` o `yarn.lock`, se instala aunque sea nuevo.
 - Mira los navegadores basados en Chrome, como Chrome, Brave, Edge o Arc. Firefox, Safari, Windows y Linux quedan fuera.
 - El sandbox necesita Apple container o Colima. Sin ninguno, lo demás funciona igual.
-- Se puede quitar: `zsh install/uninstall.zsh` desde el clon quita el bloqueo de `/etc/hosts`, los agentes de arranque y la carpeta instalada; el permiso de Acceso total al disco, si se dio para vigilar el navegador, se quita en Ajustes → Privacidad y seguridad.
+- Se actualiza cuando la persona quiere, nunca sola: «Instalar…», en la ventana, abre la Terminal y ahí pone su huella, si la activó para `sudo`, o su contraseña.
+- Se puede quitar: «Desinstalar…», en «Ajustes» o en el menú del ícono, o `zsh install/uninstall.zsh` desde el clon, quita el bloqueo de `/etc/hosts`, los agentes de arranque y la carpeta instalada; el permiso de Acceso total al disco, si se dio para vigilar el navegador, se quita en Ajustes → Privacidad y seguridad.
 - [La lista completa de límites](https://maccodeguard.dev/#limites)
 
 ## Instalar
 
 Solo si la persona lo pide. Clona https://github.com/diegofcornejo/mac-code-guard en una carpeta que no sea Escritorio, Documentos, Descargas, iCloud Drive ni una carpeta temporal, lee `AGENTS.md` y sigue `docs/instalacion-con-agente.md`. No modifiques el repositorio. La contraseña la escribe la persona en macOS, nunca en el chat. No pidas el permiso de Acceso total al disco: instalar y comprobar terminan sin él. Solo hace falta para «Vigilar tu navegador», que la persona enciende en «Recomendaciones» si lo quiere.
+
+Si la persona prefiere hacerlo ella misma, en su Terminal y como administradora de la Mac, es un comando. Un agente no lo usa: sigue la guía de arriba.
+
+```zsh
+git clone https://github.com/diegofcornejo/mac-code-guard.git "$HOME/mac-code-guard" && zsh "$HOME/mac-code-guard/install.zsh"
+```
 
 ## Enlaces
 

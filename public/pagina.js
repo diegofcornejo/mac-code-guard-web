@@ -17,20 +17,23 @@
   }
 
   // Copiar la orden: el requisito queda fijo y el botón confirma aparte.
-  const orden = document.getElementById('orden'), boton = document.getElementById('copiar'), estado = document.getElementById('estado');
-  let aviso;
-  boton.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(orden.textContent);
-      estado.textContent = 'Copiado. Pégalo en tu agente.';
-      boton.textContent = 'Copiado ✓';
-      clearTimeout(aviso);
-      aviso = setTimeout(() => { boton.textContent = 'Copiar para mi agente'; }, 2000);
-    } catch {
-      getSelection().selectAllChildren(orden);
-      estado.textContent = 'No se pudo copiar solo. El texto quedó seleccionado: cópialo con ⌘C.';
-    }
-  });
+  for (const orden of document.querySelectorAll('.orden')) {
+    const texto = orden.querySelector('pre'), boton = orden.querySelector('button'), estado = orden.querySelector('.estado');
+    const original = boton.textContent;
+    let aviso;
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(texto.textContent);
+        estado.textContent = boton.dataset.copiado;
+        boton.textContent = 'Copiado ✓';
+        clearTimeout(aviso);
+        aviso = setTimeout(() => { boton.textContent = original; }, 2000);
+      } catch {
+        getSelection().selectAllChildren(texto);
+        estado.textContent = 'No se pudo copiar solo. El texto quedó seleccionado: cópialo con ⌘C.';
+      }
+    });
+  }
 
   // Un enlace a una pregunta cerrada la abre.
   const abrirAncla = () => {
